@@ -74,6 +74,8 @@
       @media (hover: hover) and (pointer: fine) { .store:hover { background: #26302a; } }
 
       /* ---------- nav ---------- */
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       .nav { position: absolute; inset: 0 0 auto; z-index: 10; background: linear-gradient(rgba(242, 246, 232, .95) 30%, rgba(242, 246, 232, 0)); padding-bottom: 16px; }
       .nav .wrap { height: 72px; display: flex; align-items: center; gap: 32px; }
       .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--ui); color: var(--ink-deep); }
@@ -289,7 +291,7 @@
     <!-- INSIDE THE APP -->
     <section class="band" style="padding-top: 0;">
       <div class="wrap inside">
-        <div class="phone"><div class="screen"><img class="app-shot" src="images/lesson-screen.png" alt="A Momo lesson on iPhone" onload="this.closest('.phone').classList.add('has-shot')" onerror="this.remove()" /><div class="fill-in">Fill in<small>Lesson screen</small></div></div></div>
+        <div class="phone"><div class="screen"><img class="app-shot" src="images/lesson-screen.webp?v=2" alt="A Momo lesson on iPhone" onload="this.closest('.phone').classList.add('has-shot')" onerror="this.remove()" /><div class="fill-in">Fill in<small>Lesson screen</small></div></div></div>
         <div>
           <div class="head">
             <h2>Say it out loud, not just tap it</h2>
@@ -363,19 +365,29 @@
     </script>
     <script src="grove.js?v=1"></script>
     <script>
-      // Tones: replay the stroke and speak the syllable (uses the device's Chinese voice when it has one)
-      document.querySelectorAll('.tone-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play');
-          if ('speechSynthesis' in window) {
-            var u = new SpeechSynthesisUtterance(btn.dataset.say);
-            u.lang = 'zh-CN'; u.rate = 0.75;
-            var v = speechSynthesis.getVoices().find(function (x) { return /zh[-_]CN/i.test(x.lang); });
-            if (v) u.voice = v;
-            speechSynthesis.cancel(); speechSynthesis.speak(u);
-          }
+      // Tones: replay the stroke and play Momo's recorded voice (Leo, Qwen Audio TTS via Higgsfield). Falls back to the device's Chinese voice.
+      (function () {
+        var clips = { '妈': 'ma1', '麻': 'ma2', '马': 'ma3', '骂': 'ma4' }, cache = {}, current;
+        function speak(text) {
+          if (!('speechSynthesis' in window)) return;
+          var u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; u.rate = 0.75;
+          var v = speechSynthesis.getVoices().find(function (x) { return /zh[-_]CN/i.test(x.lang); });
+          if (v) u.voice = v;
+          speechSynthesis.cancel(); speechSynthesis.speak(u);
+        }
+        document.querySelectorAll('.tone-btn').forEach(function (btn) {
+          var key = clips[btn.dataset.say];
+          if (key) { cache[key] = new Audio('audio/' + key + '.m4a?v=2'); cache[key].preload = 'auto'; }
+          btn.addEventListener('click', function () {
+            btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play');
+            var a = key && cache[key];
+            if (!a) return speak(btn.dataset.say);
+            if (current) current.pause();
+            current = a; a.currentTime = 0;
+            var p = a.play(); if (p && p.catch) p.catch(function () { speak(btn.dataset.say); });
+          });
         });
-      });
+      })();
     </script>
   </body>
 </html>
