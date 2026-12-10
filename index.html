@@ -101,7 +101,7 @@
       .hero-copy .inner::before { content: ""; position: absolute; z-index: -1; left: -10vw; top: -18%; width: 60vw; max-width: 900px; height: 136%; background: radial-gradient(closest-side, rgba(238, 243, 226, .92), rgba(238, 243, 226, .7) 55%, rgba(238, 243, 226, 0)); pointer-events: none; }
       .hero-greet { display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 20px; font-size: 15px; color: var(--text-2); }
       .hero-greet .han { font-size: 22px; color: var(--ink-deep); }
-      .hero h1 { font-size: clamp(44px, 6.4vw, 80px); font-weight: 800; line-height: 1.04; letter-spacing: -0.022em; }
+      .hero h1 { font-size: clamp(44px, 6.4vw, 80px); font-weight: 800; line-height: 1.1; letter-spacing: -0.022em; }
       .hero h1 em { font-style: normal; color: var(--ink); }
       .hero-sub { margin: 20px 0 32px; max-width: 30rem; font-size: 19px; line-height: 1.55; color: var(--text-2); }
       .hero-fade { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 24px; background: linear-gradient(rgba(244, 246, 238, 0), var(--page)); pointer-events: none; }
@@ -114,11 +114,11 @@
 
       /* tones */
       .tones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
-      .tone-btn { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; background: var(--card); border-radius: 16px; padding: 24px 24px 20px; box-shadow: var(--raise); transition: background-color .15s ease; }
+      .tone-btn { display: flex; flex-direction: column; justify-content: flex-start; appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; background: var(--card); border-radius: 16px; padding: 24px 24px 20px; box-shadow: var(--raise); transition: background-color .15s ease; }
       @media (hover: hover) and (pointer: fine) { .tone-btn:hover { background: #fff; } }
       .tone-btn svg { width: 100%; height: auto; display: block; overflow: visible; }
       .tone-btn .grid line { stroke: var(--hair); stroke-width: 1; }
-      .tone-btn .stroke { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .tone-btn .stroke { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: miter; stroke-miterlimit: 3; }
       .tone-btn.play .stroke { animation: draw .7s var(--ease-out) both; }
       @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
       .tone-btn .say { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
@@ -207,7 +207,7 @@
         .hero-copy .inner::before { left: -20vw; width: 140vw; top: -8%; height: 116%; }
         .hero-greet { margin-bottom: 12px; font-size: 14px; }
         .hero-greet .han { font-size: 19px; }
-        .hero h1 { font-size: clamp(38px, 10.4vw, 48px); }
+        .hero h1 { font-size: clamp(38px, 10.4vw, 48px); line-height: 1.14; }
         .hero-sub { margin: 14px 0 22px; font-size: 16px; line-height: 1.5; }
         .hero-momo { right: 14px; bottom: 34px; width: min(200px, 50vw); }
         section.band { padding: 80px 0; }
@@ -276,22 +276,22 @@
         </div>
         <div class="tones">
           <button class="tone-btn" type="button" data-say="妈">
-            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 10 L110 10"/></svg>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 8 L110 8"/></svg>
             <span class="say"><span class="py">m<span class="tone">ā</span></span><span class="han">妈</span></span>
             <span class="mean"><b>First tone,</b> high and level: mother</span>
           </button>
           <button class="tone-btn" type="button" data-say="麻">
-            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 42 C 50 40, 82 26, 110 10"/></svg>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 40 L110 8"/></svg>
             <span class="say"><span class="py">m<span class="tone">á</span></span><span class="han">麻</span></span>
             <span class="mean"><b>Second tone,</b> rising: hemp</span>
           </button>
           <button class="tone-btn" type="button" data-say="马">
-            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 56 C 34 76, 62 76, 110 24"/></svg>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M14 24 L60 72 L106 24"/></svg>
             <span class="say"><span class="py">m<span class="tone">ǎ</span></span><span class="han">马</span></span>
             <span class="mean"><b>Third tone,</b> dips then rises: horse</span>
           </button>
           <button class="tone-btn" type="button" data-say="骂">
-            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 10 C 46 16, 84 44, 110 72"/></svg>
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 8 L110 72"/></svg>
             <span class="say"><span class="py">m<span class="tone">à</span></span><span class="han">骂</span></span>
             <span class="mean"><b>Fourth tone,</b> sharp fall: to scold</span>
           </button>
