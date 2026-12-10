@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Momo | Learn Chinese</title>
+    <meta name="description" content="Momo teaches Mandarin Chinese in three-minute lessons with speaking practice and pinyin on every word. Free on iPhone and Android." />
+    <meta name="theme-color" content="#eef3e2" />
+    <link rel="icon" type="image/png" href="images/momo-favicon.png" />
+    <link rel="apple-touch-icon" href="images/momo-favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Serif+SC:wght@500;700&family=Shippori+Mincho+B1:wght@500;600;800&display=swap" rel="stylesheet" />
+
+    <style>
+      /*
+        Direction
+        Product:   Momo, a phone app that gets beginners speaking Mandarin in three-minute lessons with a panda tutor.
+        Character: calm, green, a little playful.
+        World:     a bamboo grove in morning light; stalks, nodes, leaves, brush ink.
+        Moment:    the hero grove reacts to you: stalks part around the pointer, leaves fall where you brush through.
+                   Second, smaller: the four tones of "ma", each drawn as one ink stroke and spoken on tap.
+        Signature: hanzi always shown with pinyin, tone marks in coral.
+        Concept:   You step into Momo's grove, and the grove answers you, the way a good tutor does.
+      */
+      :root {
+        color-scheme: light;
+        /* neutral ramp, tinted toward bamboo green (H ~125) */
+        --page: #f4f6ee;
+        --card: #fbfcf8;
+        --raised: #e8ede0;
+        --mist: #eef3e2;
+        --text: #1c2617;
+        --text-2: #4a5643;
+        --muted: #5f6a58;
+        --hair: rgba(28, 38, 23, 0.08);
+
+        /* Momo palette */
+        --leaf: #9bc53d;        /* scarf */
+        --leaf-text: #527a18;   /* scarf green deepened for small text (4.6:1 on page) */
+        --ink: #3e6b2c;         /* book */
+        --ink-deep: #2b4d1e;
+        --coral: #ff7f50;
+        --coral-text: #c9502a;
+
+        --display: "Shippori Mincho B1", "Noto Serif SC", Georgia, serif;
+        --ui: Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --han: "Noto Serif SC", "Songti SC", "SimSun", serif;
+
+        --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+        --raise: 0 1px 1px rgba(30, 50, 20, .05), 0 2px 2px rgba(30, 50, 20, .05), 0 4px 4px rgba(30, 50, 20, .05), 0 8px 8px rgba(30, 50, 20, .05);
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--page); color: var(--text); font: 400 16px/1.5 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      h1, h2, h3 { margin: 0; font-family: var(--display); color: var(--ink-deep); text-wrap: balance; }
+      p { margin: 0; text-wrap: pretty; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      .han { font-family: var(--han); font-weight: 700; }
+      .tone { color: var(--coral-text); }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+
+      /* ---------- store buttons ---------- */
+      .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+      .store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 16px; border-radius: 12px; background: #101410; color: #fff; transition: background-color .15s ease; }
+      .store svg { width: 22px; height: 24px; flex: none; }
+      .store span { display: flex; flex-direction: column; line-height: 1.1; }
+      .store small { font-size: 11px; opacity: .78; }
+      .store strong { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+      .store:active { transform: scale(.97); transition: transform .15s var(--ease-out); }
+      @media (hover: hover) and (pointer: fine) { .store:hover { background: #26302a; } }
+
+      /* ---------- nav ---------- */
+      .nav { position: absolute; inset: 0 0 auto; z-index: 10; background: linear-gradient(rgba(242, 246, 232, .95) 30%, rgba(242, 246, 232, 0)); padding-bottom: 16px; }
+      .nav .wrap { height: 72px; display: flex; align-items: center; gap: 32px; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--ui); color: var(--ink-deep); }
+      .logo img { width: 32px; height: 32px; border-radius: 8px; }
+      .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--text-2); }
+      .nav-links a { transition: color .15s ease; }
+      @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--text); } }
+      .nav-cta { height: 36px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; transition: background-color .15s ease; }
+      @media (hover: hover) and (pointer: fine) { .nav-cta:hover { background: var(--ink-deep); } }
+
+      /* ---------- hero: the grove ---------- */
+      .hero { position: relative; height: 100svh; min-height: 640px; max-height: 980px; overflow: hidden; background: var(--mist); touch-action: pan-y; }
+      .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #grove-back { z-index: 1; }
+      .hero-momo { position: absolute; z-index: 3; right: 13%; bottom: 3%; width: clamp(220px, 25vw, 360px); pointer-events: none; filter: drop-shadow(0 18px 24px rgba(30, 50, 20, .18)); }
+      #grove-front { z-index: 4; pointer-events: none; }
+      .hero-copy { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; transform: translateY(-54%); pointer-events: none; }
+      .hero-copy .inner { max-width: 560px; pointer-events: auto; }
+      .hero-copy .inner::before { content: ""; position: absolute; z-index: -1; left: -10vw; top: -18%; width: 60vw; max-width: 900px; height: 136%; background: radial-gradient(closest-side, rgba(238, 243, 226, .92), rgba(238, 243, 226, .7) 55%, rgba(238, 243, 226, 0)); pointer-events: none; }
+      .hero-greet { display: inline-flex; align-items: baseline; gap: 10px; margin-bottom: 20px; font-size: 15px; color: var(--text-2); }
+      .hero-greet .han { font-size: 22px; color: var(--ink-deep); }
+      .hero h1 { font-size: clamp(44px, 6.4vw, 80px); font-weight: 800; line-height: 1.04; letter-spacing: -0.022em; }
+      .hero h1 em { font-style: normal; color: var(--ink); }
+      .hero-sub { margin: 20px 0 32px; max-width: 30rem; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+      .hero-fade { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 24px; background: linear-gradient(rgba(244, 246, 238, 0), var(--page)); pointer-events: none; }
+
+      /* ---------- sections ---------- */
+      section.band { padding: 112px 0; }
+      .head { max-width: 640px; }
+      .head h2 { font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; }
+      .head p { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+
+      /* tones */
+      .tones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+      .tone-btn { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; background: var(--card); border-radius: 16px; padding: 24px 24px 20px; box-shadow: var(--raise); transition: background-color .15s ease; }
+      @media (hover: hover) and (pointer: fine) { .tone-btn:hover { background: #fff; } }
+      .tone-btn svg { width: 100%; height: auto; display: block; overflow: visible; }
+      .tone-btn .grid line { stroke: var(--hair); stroke-width: 1; }
+      .tone-btn .stroke { fill: none; stroke: var(--ink); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+      .tone-btn.play .stroke { animation: draw .7s var(--ease-out) both; }
+      @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      .tone-btn .say { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
+      .tone-btn .py { font: 600 34px/1 var(--display); color: var(--ink-deep); }
+      .tone-btn .han { font-size: 30px; color: var(--text); }
+      .tone-btn .mean { margin-top: 8px; font-size: 15px; color: var(--muted); }
+      .tone-btn .mean b { font-weight: 500; color: var(--text-2); }
+      .tones-note { margin-top: 20px; font-size: 14px; color: var(--muted); }
+
+      /* inside the app */
+      .inside { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+      .phone { justify-self: center; width: min(300px, 80%); aspect-ratio: 9 / 19.5; background: #101410; border-radius: 46px; padding: 10px; box-shadow: 0 2px 2px rgba(30,50,20,.05), 0 4px 4px rgba(30,50,20,.05), 0 8px 8px rgba(30,50,20,.05), 0 16px 16px rgba(30,50,20,.05), 0 32px 32px rgba(30,50,20,.05); }
+      .phone .screen { position: relative; height: 100%; border-radius: 36px; background: #fff; display: grid; place-items: center; }
+      .phone .screen::before { content: ""; position: absolute; top: 12px; left: 50%; width: 32%; height: 24px; transform: translateX(-50%); border-radius: 12px; background: #101410; }
+      .fill-in { text-align: center; color: #a9ae9f; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+      .fill-in small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+      .points { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px; }
+      .points li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; font-size: 17px; color: var(--text); }
+      .points li svg { width: 20px; height: 20px; margin-top: 3px; color: var(--ink); }
+      .points li span { color: var(--text-2); display: block; font-size: 15px; margin-top: 2px; }
+
+      /* steps */
+      .steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; counter-reset: step; }
+      .steps li { counter-increment: step; }
+      .steps li::before { content: counter(step); display: block; font: 600 56px/1 var(--display); color: var(--leaf); margin-bottom: 16px; }
+      .steps li:nth-child(2)::before { color: var(--coral); }
+      .steps li:nth-child(3)::before { color: var(--ink); }
+      .steps h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+      .steps p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--text-2); }
+
+      /* faq */
+      .faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+      .faq details { padding: 20px 0; }
+      .faq details + details { border-top: 1px solid var(--hair); }
+      .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 500; color: var(--text); }
+      .faq summary::-webkit-details-marker { display: none; }
+      .faq summary svg { flex: none; width: 20px; height: 20px; color: var(--muted); margin-top: 3px; transition: transform .2s var(--ease-out); }
+      .faq details[open] summary svg { transform: rotate(45deg); }
+      .faq details p { margin-top: 10px; font-size: 16px; line-height: 1.65; color: var(--text-2); max-width: 36rem; }
+
+      /* final */
+      .final { position: relative; overflow: hidden; background: var(--ink-deep); color: #fff; }
+      .final .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: center; padding-top: 96px; padding-bottom: 0; }
+      .final h2 { color: #fff; font-size: clamp(36px, 4.6vw, 56px); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; }
+      .final p { margin: 16px 0 32px; font-size: 18px; color: #cddcc0; }
+      .final .store { background: #fff; color: #101410; }
+      @media (hover: hover) and (pointer: fine) { .final .store:hover { background: #e8ede0; } }
+      .final-momo { justify-self: center; width: min(320px, 90%); align-self: end; }
+      .final .copy { padding-bottom: 96px; }
+
+      footer { background: #22401a; color: #b9cba9; font-size: 14px; }
+      footer .wrap { height: 72px; display: flex; align-items: center; gap: 24px; }
+      footer .logo { color: #fff; font-size: 16px; }
+      footer .logo img { width: 24px; height: 24px; border-radius: 6px; }
+      footer nav { margin-left: auto; display: flex; gap: 24px; }
+      footer nav a { transition: color .15s ease; }
+      @media (hover: hover) and (pointer: fine) { footer nav a:hover { color: #fff; } }
+
+      /* ---------- responsive ---------- */
+      @media (max-width: 900px) {
+        .wrap { padding: 0 24px; }
+        .nav-links { display: none; }
+        .nav .wrap { justify-content: space-between; }
+        /* one phone screen: copy at the top, Momo sitting in the grove at the bottom right */
+        .hero { height: 100svh; min-height: 620px; max-height: 940px; }
+        .hero-copy { top: 88px; transform: none; }
+        .hero-copy .inner::before { left: -20vw; width: 140vw; top: -8%; height: 116%; }
+        .hero-greet { margin-bottom: 12px; font-size: 14px; }
+        .hero-greet .han { font-size: 19px; }
+        .hero h1 { font-size: clamp(38px, 10.4vw, 48px); }
+        .hero-sub { margin: 14px 0 22px; font-size: 16px; line-height: 1.5; }
+        .hero-momo { right: 14px; bottom: 34px; width: min(200px, 50vw); }
+        section.band { padding: 80px 0; }
+        .tones { grid-template-columns: repeat(2, 1fr); }
+        .inside, .faq { grid-template-columns: 1fr; gap: 40px; }
+        .inside .phone { order: 2; }
+        .steps { grid-template-columns: 1fr; gap: 32px; }
+        .final .wrap { grid-template-columns: 1fr; padding-top: 72px; }
+        .final .copy { padding-bottom: 0; }
+        .final-momo { width: min(240px, 64vw); }
+        footer .wrap { height: auto; padding: 24px; flex-wrap: wrap; }
+        footer nav { margin-left: 0; flex-wrap: wrap; gap: 16px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .tone-btn.play .stroke { animation: none; } }
+    </style>
+  </head>
+
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.3 141.2 12 184.6 12 273c0 26.1 4.8 53.1 14.3 80.9 12.8 36.6 58.9 126.5 107 125 25.1-.6 42.8-17.8 75.5-17.8 31.7 0 48.1 17.8 76.4 17.8 48.6-.7 90.3-82.4 102.5-119.1-65.2-30.7-61.7-90-61.7-91.1zM255.2 87.7c30.6-36.3 27.8-69.4 26.9-81.7-27 1.6-58.2 18.4-76 39.1-19.6 22.2-31.1 49.6-28.6 79.7 29.2 2.2 55.9-12.8 77.7-37.1z"/></symbol>
+      <symbol id="play" viewBox="0 0 24 24"><path fill="#4285f4" d="M3 2.5 13 12 3 21.5Z"/><path fill="#34a853" d="m3 2.5 13.5 7.5L13 12Z"/><path fill="#fbbc04" d="m16.5 10 3.5 2-3.5 2-3.5-2Z"/><path fill="#ea4335" d="m3 21.5 10-9.5 3.5 2Z"/></symbol>
+      <symbol id="leaf" viewBox="0 0 20 20"><path d="M3 17C4 9 9 4 17 3c-1 8-6 13-14 14Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 17 11 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="plus" viewBox="0 0 20 20"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="images/momo-icon.webp" alt="" />Momo</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#tones">Tones</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="nav-cta" href="#download">Download</a>
+      </div>
+    </header>
+
+    <!-- HERO: the grove (canvas behind, Momo, canvas in front, copy on the calm part) -->
+    <section class="hero" id="top" aria-label="Momo">
+      <canvas id="grove-back" aria-hidden="true"></canvas>
+      <img class="hero-momo" src="images/momo-nihao.webp" alt="Momo the panda sitting in the bamboo with a book, saying nǐ hǎo" />
+      <canvas id="grove-front" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <div class="wrap">
+          <div class="inner" id="download">
+            <p class="hero-greet"><span class="han">你好</span> nǐ hǎo, I'm Momo</p>
+            <h1>Speak Chinese <em>from day one</em></h1>
+            <p class="hero-sub">Three-minute lessons, pinyin on every word, and speaking practice with a panda who has all the time in the world.</p>
+            <div class="stores" role="group" aria-label="Download Momo">
+              <a class="store" href="#" aria-label="Download Momo on the App Store"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+              <a class="store" href="#" aria-label="Get Momo on Google Play"><svg><use href="#play"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-fade" aria-hidden="true"></div>
+    </section>
+
+    <!-- TONES: the second moment -->
+    <section class="band" id="tones">
+      <div class="wrap">
+        <div class="head">
+          <h2>One sound, four meanings</h2>
+          <p>In Mandarin the pitch of your voice changes the word. Say <i>ma</i> four ways and you get mother, hemp, horse and scold. Tap each one to hear it.</p>
+        </div>
+        <div class="tones">
+          <button class="tone-btn" type="button" data-say="妈">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 10 L110 10"/></svg>
+            <span class="say"><span class="py">m<span class="tone">ā</span></span><span class="han">妈</span></span>
+            <span class="mean"><b>First tone,</b> high and level: mother</span>
+          </button>
+          <button class="tone-btn" type="button" data-say="麻">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 42 C 50 40, 82 26, 110 10"/></svg>
+            <span class="say"><span class="py">m<span class="tone">á</span></span><span class="han">麻</span></span>
+            <span class="mean"><b>Second tone,</b> rising: hemp</span>
+          </button>
+          <button class="tone-btn" type="button" data-say="马">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 56 C 34 76, 62 76, 110 24"/></svg>
+            <span class="say"><span class="py">m<span class="tone">ǎ</span></span><span class="han">马</span></span>
+            <span class="mean"><b>Third tone,</b> dips then rises: horse</span>
+          </button>
+          <button class="tone-btn" type="button" data-say="骂">
+            <svg viewBox="0 0 120 80" aria-hidden="true"><g class="grid"><line x1="0" x2="120" y1="8" y2="8"/><line x1="0" x2="120" y1="24" y2="24"/><line x1="0" x2="120" y1="40" y2="40"/><line x1="0" x2="120" y1="56" y2="56"/><line x1="0" x2="120" y1="72" y2="72"/></g><path class="stroke" pathLength="1" stroke-dasharray="1" d="M10 10 C 46 16, 84 44, 110 72"/></svg>
+            <span class="say"><span class="py">m<span class="tone">à</span></span><span class="han">骂</span></span>
+            <span class="mean"><b>Fourth tone,</b> sharp fall: to scold</span>
+          </button>
+        </div>
+        <p class="tones-note">Momo starts every learner on pinyin and the four tones, with the tone marked on every word.</p>
+      </div>
+    </section>
+
+    <!-- INSIDE THE APP -->
+    <section class="band" style="padding-top: 0;">
+      <div class="wrap inside">
+        <div class="phone" role="img" aria-label="App screenshot placeholder"><div class="screen"><div class="fill-in">Fill in<small>Lesson screen</small></div></div></div>
+        <div>
+          <div class="head">
+            <h2>Say it out loud, not just tap it</h2>
+            <p>Most apps have you matching characters in silence. In Momo you say every phrase aloud and get feedback as you go.</p>
+          </div>
+          <ul class="points">
+            <li><svg><use href="#leaf"/></svg><div>Pinyin on every word<span>So you can read it before you know a single character</span></div></li>
+            <li><svg><use href="#leaf"/></svg><div>Roleplays with Momo<span>Order noodles, ask for directions, make small talk</span></div></li>
+            <li><svg><use href="#leaf"/></svg><div>Three-minute lessons<span>Short enough to keep a streak on your busiest day</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="band" id="how" style="background: var(--card);">
+      <div class="wrap">
+        <div class="head"><h2>From zero to your first conversation</h2></div>
+        <ol class="steps">
+          <li><h3>Pick your goal</h3><p>Travel, C-dramas, business or everyday chat. Momo builds your plan around what you want to say.</p></li>
+          <li><h3>Learn in minutes</h3><p>Pinyin, tones, characters and the phrases you'll use, one small win at a time.</p></li>
+          <li><h3>Speak with Momo</h3><p>Practise out loud in friendly roleplays and watch your streak grow.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="band" id="faq">
+      <div class="wrap faq">
+        <div class="head"><h2>Questions, answered</h2></div>
+        <div>
+          <details open>
+            <summary>Is Momo good for total beginners?<svg><use href="#plus"/></svg></summary>
+            <p>Yes. Momo starts with pinyin, tones and simple phrases, with pinyin on every word, so you can begin even if you've never seen a Chinese character.</p>
+          </details>
+          <details>
+            <summary>How much time do I need each day?<svg><use href="#plus"/></svg></summary>
+            <p>As little as three minutes. Lessons are short on purpose, so a daily streak fits even a busy day.</p>
+          </details>
+          <details>
+            <summary>Do I actually get to speak?<svg><use href="#plus"/></svg></summary>
+            <p>From your first lesson. You say phrases out loud in roleplays with Momo, not just match words on a screen.</p>
+          </details>
+          <details>
+            <summary>What devices does Momo support?<svg><use href="#plus"/></svg></summary>
+            <p>iPhone through the App Store and Android through Google Play. It's free to download, and your first lesson starts in under a minute.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final">
+      <div class="wrap">
+        <div class="copy">
+          <h2>Your first lesson takes three minutes</h2>
+          <p>Free on iPhone and Android.</p>
+          <div class="stores" role="group" aria-label="Download Momo">
+            <a class="store" href="#" aria-label="Download Momo on the App Store"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+            <a class="store" href="#" aria-label="Get Momo on Google Play"><svg><use href="#play"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+          </div>
+        </div>
+        <img class="final-momo" src="images/momo-thumbsup.webp" alt="Momo the panda giving a thumbs up" loading="lazy" />
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="images/momo-icon.webp" alt="" />Momo</a>
+        <span>© 2026 Momo</span>
+        <nav aria-label="Footer">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="#">App Store</a>
+          <a href="#">Google Play</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="grove.js?v=1"></script>
+    <script>
+      // Tones: replay the stroke and speak the syllable (uses the device's Chinese voice when it has one)
+      document.querySelectorAll('.tone-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play');
+          if ('speechSynthesis' in window) {
+            var u = new SpeechSynthesisUtterance(btn.dataset.say);
+            u.lang = 'zh-CN'; u.rate = 0.75;
+            var v = speechSynthesis.getVoices().find(function (x) { return /zh[-_]CN/i.test(x.lang); });
+            if (v) u.voice = v;
+            speechSynthesis.cancel(); speechSynthesis.speak(u);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
