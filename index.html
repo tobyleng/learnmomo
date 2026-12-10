@@ -83,8 +83,12 @@
       .nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--text-2); }
       .nav-links a { transition: color .15s ease; }
       @media (hover: hover) and (pointer: fine) { .nav-links a:hover { color: var(--text); } }
-      .nav-cta { height: 36px; padding: 0 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; transition: background-color .15s ease; }
-      @media (hover: hover) and (pointer: fine) { .nav-cta:hover { background: var(--ink-deep); } }
+      /* store buttons in the nav: pill-shaped, smaller than the hero ones */
+      .nav-stores { display: flex; gap: 10px; }
+      .nav .store { height: 46px; padding: 0 20px 0 16px; gap: 9px; border-radius: 999px; box-shadow: 0 6px 16px rgba(16, 20, 16, .14); }
+      .nav .store svg { width: 19px; height: 21px; }
+      .nav .store small { font-size: 10.5px; }
+      .nav .store strong { font-size: 16px; }
 
       /* ---------- hero: the grove ---------- */
       .hero { position: relative; height: 100svh; min-height: 640px; max-height: 980px; overflow: hidden; background: var(--mist); touch-action: pan-y; }
@@ -190,6 +194,11 @@
       /* ---------- responsive ---------- */
       @media (max-width: 900px) {
         .wrap { padding: 0 24px; }
+        .nav-stores { gap: 6px; }
+        .nav .store { height: 38px; padding: 0 12px 0 10px; gap: 6px; box-shadow: 0 4px 10px rgba(16, 20, 16, .12); }
+        .nav .store svg { width: 15px; height: 17px; }
+        .nav .store small { font-size: 8.5px; }
+        .nav .store strong { font-size: 13px; }
         .nav-links { display: none; }
         .nav .wrap { justify-content: space-between; }
         /* one phone screen: copy at the top, Momo sitting in the grove at the bottom right */
@@ -230,7 +239,10 @@
         <nav class="nav-links" aria-label="Primary">
           <a href="#tones">Tones</a>
         </nav>
-        <a class="nav-cta" href="#download">Download</a>
+        <div class="nav-stores">
+          <a class="store" href="#" aria-label="Download Momo on the App Store"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+          <a class="store" href="#" aria-label="Get Momo on Google Play"><svg><use href="#play"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a>
+        </div>
       </div>
     </header>
 
