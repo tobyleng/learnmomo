@@ -365,7 +365,7 @@
     </script>
     <script src="grove.js?v=1"></script>
     <script>
-      // Tones: replay the stroke and play Momo's recorded voice (Leo, Qwen Audio TTS via Higgsfield). Falls back to the device's Chinese voice.
+      // Tones: replay the stroke and play Momo's own recorded voice. Falls back to the device's Chinese voice.
       (function () {
         var clips = { '妈': 'ma1', '麻': 'ma2', '马': 'ma3', '骂': 'ma4' }, cache = {}, current;
         function speak(text) {
@@ -377,7 +377,7 @@
         }
         document.querySelectorAll('.tone-btn').forEach(function (btn) {
           var key = clips[btn.dataset.say];
-          if (key) { cache[key] = new Audio('audio/' + key + '.m4a?v=2'); cache[key].preload = 'auto'; }
+          if (key) { cache[key] = new Audio('audio/' + key + '.mp3?v=3'); cache[key].preload = 'auto'; }
           btn.addEventListener('click', function () {
             btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play');
             var a = key && cache[key];
