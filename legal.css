@@ -48,7 +48,7 @@ img { display: block; max-width: 100%; }
 .doc a { color: var(--ink); text-decoration: underline; text-decoration-color: rgba(62, 107, 44, .35); text-underline-offset: 3px; transition: text-decoration-color .15s ease; }
 @media (hover: hover) and (pointer: fine) { .doc a:hover { text-decoration-color: var(--ink); } }
 
-/* the short version, on top of the privacy policy */
+/* card, used for the email box on /support/ */
 .short { margin-top: 36px; padding: 24px 28px 28px; background: var(--card); border-radius: 16px; box-shadow: var(--raise); }
 .doc .short h2 { margin-top: 0; font-size: 20px; }
 
