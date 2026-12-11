@@ -1,4 +1,4 @@
-/* Shared styles for /privacy/ and /terms/. Tokens match index.html. */
+/* Shared styles for /privacy/, /terms/ and /support/. Tokens match index.html. */
 :root {
   color-scheme: light;
   --page: #f4f6ee;
@@ -35,6 +35,7 @@ img { display: block; max-width: 100%; }
 .doc h1 { font: 800 clamp(40px, 7vw, 56px)/1.05 var(--display); color: var(--ink-deep); letter-spacing: -0.01em; text-wrap: balance; }
 .doc .date { margin-top: 12px; font-size: 15px; color: var(--muted); }
 .doc .draft { margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--coral-text); }
+.doc h1 + .draft { margin-top: 12px; }
 .doc .lede { margin-top: 28px; font-size: 18px; line-height: 1.6; color: var(--text); }
 .doc h2 { margin-top: 56px; font: 600 26px/1.25 var(--display); color: var(--ink-deep); text-wrap: balance; }
 .doc h3 { margin-top: 28px; font: 600 17px/1.4 var(--ui); color: var(--text); }
