@@ -51,9 +51,8 @@ img { display: block; max-width: 100%; }
 .short { margin-top: 36px; padding: 24px 28px 28px; background: var(--card); border-radius: 16px; box-shadow: var(--raise); }
 .doc .short h2 { margin-top: 0; font-size: 20px; }
 
-/* draft only: lines waiting on an answer. Remove every <mark> before publishing. */
-mark.confirm { background: #ffe2d4; color: var(--text); border-radius: 4px; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-mark.confirm::after { content: attr(data-q); display: inline-block; margin-left: 5px; min-width: 18px; padding: 2px 5px; border-radius: 999px; background: var(--coral-text); color: #fff; font: 600 11px/14px var(--ui); text-align: center; vertical-align: 2px; }
+/* draft only: yellow marks things that aren't in the app yet or may still change. Remove every <mark> once Momo ships them. */
+mark.confirm { background: #fff0a6; color: var(--text); border-radius: 4px; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 footer { background: #22401a; color: #b9cba9; font-size: 14px; }
 footer .wrap { height: 72px; display: flex; align-items: center; gap: 24px; }
