@@ -33,7 +33,7 @@
         <ul>
           <li><mark class="confirm">We collect your email and password so you can log in, and your lesson progress so it follows you to any phone.</mark></li>
           <li><mark class="confirm">Payments go through Apple or Stripe. We never see your full card number.</mark></li>
-          <li>In a Speak call, Apple and ElevenLabs turn what you say into text, and Anthropic’s Claude uses that text to write Momo’s reply. <mark class="confirm">ElevenLabs keeps a copy of your calls for a limited time; Momo doesn’t keep its own.</mark></li>
+          <li>In a Speak call, Apple’s speech recognition and our speech and AI providers turn what you say into text and write Momo’s reply. <mark class="confirm">Momo doesn’t keep your calls, and our speech and AI providers don’t use them to train AI.</mark></li>
           <li>We don’t sell your information, and the app has no advertising trackers.</li>
           <li><mark class="confirm">You can delete your account whenever you like.</mark></li>
         </ul>
@@ -42,7 +42,7 @@
       <h2>What we collect</h2>
 
       <h3>Your account</h3>
-      <p><mark class="confirm">Your email address and a password. Supabase, which runs our sign-ins, stores your password encrypted, and nobody at Momo can read it.</mark></p>
+      <p><mark class="confirm">Your email address and a password. Our sign-in provider stores your password encrypted, and nobody at Momo can read it.</mark></p>
 
       <h3>Your learning</h3>
       <p>The lessons you finish, your streak, the words you’ve learned, your coins, your answers to exercises and your app settings. <mark class="confirm">We save these to your account so you pick up where you left off, even on a new phone.</mark></p>
@@ -51,7 +51,7 @@
       <p>Momo asks for your name to show next to your score in leagues. <mark class="confirm">Other learners in your league see your name and score, so use a nickname if you prefer.</mark> When you start, it also asks a few questions, such as how you heard about Momo, what a typical week looks like for you and what you want to be able to say. We use your answers to set up your lessons and to understand how people find Momo.</p>
 
       <h3>Your voice</h3>
-      <p>In a Speak call, Momo asks to use your microphone and speech recognition. While you speak, your audio goes to Apple’s speech recognition and to ElevenLabs, which turn it into text. That text goes to Anthropic’s Claude, which writes Momo’s reply, and ElevenLabs turns the reply into Momo’s voice. These requests pass through Momo’s server, which Expo hosts. <mark class="confirm">ElevenLabs keeps the audio and text of your calls for a limited time under our account’s settings. Momo doesn’t keep its own recordings.</mark></p>
+      <p>In a Speak call, Momo asks to use your microphone and speech recognition. While you speak, your audio goes to Apple’s speech recognition and to our speech provider, which turn it into text. That text goes to our AI provider, which writes Momo’s reply, and our speech provider turns the reply into Momo’s voice. These requests pass through Momo’s server. <mark class="confirm">Momo doesn’t keep recordings or transcripts of your calls. Our speech and AI providers delete them within 30 days, keep them longer only if needed to look into misuse or meet the law, and don’t use them to train their AI.</mark></p>
       <p>Apple handles your speech under its own privacy policy and may use it to improve its speech recognition. You can turn off microphone and speech recognition access in your iPhone’s settings at any time.</p>
 
       <h3>Purchases</h3>
@@ -68,7 +68,7 @@
       <p>If you send feedback in the app or email us, we keep what you wrote, and your email address if you emailed, so we can help you and improve Momo.</p>
 
       <h3>The website</h3>
-      <p>learnmomo.com has no accounts, no cookies and no analytics. It is hosted on GitHub Pages and loads fonts from Google Fonts, so those two services receive your IP address and browser details when the page loads.</p>
+      <p>learnmomo.com has no accounts, no cookies and no analytics. The companies that host the site and its fonts receive your IP address and browser details when a page loads.</p>
 
       <h2>How we use it</h2>
       <ul>
@@ -85,14 +85,12 @@
       <h2>Who we share it with</h2>
       <p>We use a few companies to run Momo. They get only what they need to do their job for us, and they aren’t allowed to use it for anything else.</p>
       <ul>
-        <li><mark class="confirm"><strong>Supabase</strong> runs our sign-ins and stores your account and progress.</mark></li>
-        <li><mark class="confirm"><strong>Superwall</strong> runs our subscription screens and keeps track of trials and subscriptions.</mark></li>
-        <li><mark class="confirm"><strong>Stripe</strong> processes payments made on our website.</mark></li>
         <li><strong>Apple</strong> processes App Store purchases and runs the speech recognition in Speak calls, under its own privacy policy.</li>
-        <li><strong>ElevenLabs</strong> turns what you say in a Speak call into text, and turns Momo’s replies into speech. <mark class="confirm">It keeps the audio and text of calls for a limited time.</mark></li>
-        <li><strong>Anthropic</strong> receives the text of what you say in a Speak call, and its AI, Claude, writes Momo’s reply.</li>
-        <li><strong>Expo</strong> hosts Momo’s server, which passes Speak calls to ElevenLabs and Anthropic and receives the feedback you send in the app. Expo also delivers app updates.</li>
-        <li><strong>GitHub and Google Fonts</strong> host the website and its fonts.</li>
+        <li><mark class="confirm"><strong>Stripe</strong> processes payments made on our website.</mark></li>
+        <li><mark class="confirm"><strong>A sign-in and storage provider</strong> runs our sign-ins and stores your account and progress.</mark></li>
+        <li><mark class="confirm"><strong>A subscription provider</strong> runs our subscription screens and keeps track of trials and subscriptions.</mark></li>
+        <li><strong>Speech and AI providers</strong> turn what you say in a Speak call into text, write Momo’s reply and speak it in Momo’s voice. <mark class="confirm">They don’t use your calls to train their AI.</mark></li>
+        <li><strong>Hosting providers</strong> run Momo’s server and this website, and deliver app updates. Momo’s server passes Speak calls to our speech and AI providers and receives the feedback you send in the app.</li>
       </ul>
       <p><mark class="confirm">In leagues, other Momo learners see your name and score.</mark></p>
       <p>We may also share information if the law requires it, to protect someone’s safety or our rights, or as part of a merger or sale of our business (and we’d tell you first). We don’t sell your personal information, and we don’t share it for targeted advertising.</p>
@@ -101,7 +99,7 @@
       <ul>
         <li><strong>Your account and progress:</strong> while your account is open. <mark class="confirm">When you delete your account, we delete them within 30 days, and from our backups within 90 days.</mark></li>
         <li><strong>Purchase records:</strong> as long as tax and accounting law requires, usually seven years.</li>
-        <li><strong>Speak calls:</strong> <mark class="confirm">Momo doesn’t keep its own recordings. ElevenLabs keeps the audio and text of calls for a limited time, and we can ask it to delete them.</mark></li>
+        <li><strong>Speak calls:</strong> <mark class="confirm">Momo doesn’t keep recordings or transcripts. Our speech and AI providers delete them within 30 days, or later only if needed to look into misuse or meet the law.</mark></li>
         <li><strong>Feedback and emails:</strong> as long as we need them to help you and improve Momo.</li>
       </ul>
 
