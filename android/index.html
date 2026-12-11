@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Momo for Android | Coming soon</title>
+    <meta name="description" content="Momo, the panda who teaches you to speak Chinese, is on iPhone first. The Android app is coming soon." />
+    <meta name="theme-color" content="#eef3e2" />
+    <link rel="icon" type="image/png" href="../images/momo-favicon.png" />
+    <link rel="apple-touch-icon" href="../images/momo-favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Noto+Serif+SC:wght@700&family=Shippori+Mincho+B1:wght@800&display=swap" rel="stylesheet" />
+
+    <style>
+      /* One screen: the same grove as the home page, Momo standing in it saying the Android app is on its way. */
+      :root {
+        color-scheme: light;
+        --page: #f4f6ee;
+        --mist: #eef3e2;
+        --text: #1c2617;
+        --text-2: #4a5643;
+        --ink: #3e6b2c;
+        --ink-deep: #2b4d1e;
+        --coral-text: #c9502a;
+        --display: "Shippori Mincho B1", "Noto Serif SC", Georgia, serif;
+        --ui: Figtree, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        --han: "Noto Serif SC", "Songti SC", "SimSun", serif;
+        --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: var(--mist); color: var(--text); font: 400 16px/1.5 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      h1, p { margin: 0; }
+      h1 { font-family: var(--display); color: var(--ink-deep); text-wrap: balance; }
+      p { text-wrap: pretty; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+      .han { font-family: var(--han); font-weight: 700; }
+      .tone { color: var(--coral-text); }
+
+      .nav { position: absolute; inset: 0 0 auto; z-index: 10; }
+      .nav .wrap { height: 72px; display: flex; align-items: center; }
+      .logo { display: inline-flex; align-items: center; gap: 10px; font: 600 18px/1 var(--ui); color: var(--ink-deep); }
+      .logo img { width: 32px; height: 32px; border-radius: 8px; }
+
+      .store { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 18px 0 16px; border-radius: 12px; background: #101410; color: #fff; transition: background-color .15s ease; }
+      .store svg { width: 22px; height: 24px; flex: none; }
+      .store span { display: flex; flex-direction: column; line-height: 1.1; }
+      .store small { font-size: 11px; opacity: .78; }
+      .store strong { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+      .store:active { transform: scale(.97); transition: transform .15s var(--ease-out); }
+      @media (hover: hover) and (pointer: fine) { .store:hover { background: #26302a; } }
+
+      .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; background: var(--mist); touch-action: pan-y; }
+      .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #grove-back { z-index: 1; }
+      #grove-front { z-index: 4; pointer-events: none; }
+      /* .momo has no z-index of its own, so Momo sits among the stalks (3) while his bubble floats above them (5) */
+      .momo { position: absolute; right: 13%; bottom: 4%; width: clamp(220px, 24vw, 340px); pointer-events: none; }
+      .momo img { position: relative; z-index: 3; filter: drop-shadow(0 18px 24px rgba(30, 50, 20, .18)); }
+      .bubble { position: absolute; z-index: 5; left: -36%; top: -6%; padding: 14px 22px 12px; border-radius: 22px; background: #fff; text-align: center; white-space: nowrap; transform: rotate(-5deg); box-shadow: 0 2px 4px rgba(30, 50, 20, .06), 0 10px 24px rgba(30, 50, 20, .12); }
+      .bubble::after { content: ""; position: absolute; right: 22px; bottom: -9px; width: 20px; height: 20px; background: #fff; border-radius: 0 0 6px 0; transform: rotate(45deg); }
+      .bubble strong { display: block; font: 800 clamp(22px, 2.3vw, 30px)/1.1 var(--display); color: var(--ink-deep); }
+      .bubble .say { display: block; margin-top: 6px; font-size: 14px; color: var(--text-2); }
+      .bubble .say .han { margin-right: 6px; font-size: 16px; color: var(--ink-deep); }
+
+      .hero-copy { position: absolute; z-index: 5; left: 0; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+      .hero-copy .inner { position: relative; max-width: 620px; pointer-events: auto; }
+      .hero-copy .inner::before { content: ""; position: absolute; z-index: -1; left: -10vw; top: -22%; width: 60vw; max-width: 900px; height: 144%; background: radial-gradient(closest-side, rgba(238, 243, 226, .92), rgba(238, 243, 226, .7) 55%, rgba(238, 243, 226, 0)); pointer-events: none; }
+      .hero h1 { font-size: clamp(44px, 6vw, 76px); font-weight: 800; line-height: 1.1; letter-spacing: -0.022em; }
+      .hero h1 em { font-style: normal; color: var(--ink); }
+      .hero-sub { margin: 20px 0 32px; max-width: 28rem; font-size: 19px; line-height: 1.55; color: var(--text-2); }
+
+      @media (max-width: 900px) {
+        .wrap { padding: 0 24px; }
+        .hero { min-height: 620px; }
+        .hero-copy { top: 96px; transform: none; }
+        .hero-copy .inner::before { left: -20vw; width: 140vw; top: -8%; height: 116%; }
+        .hero h1 { font-size: clamp(38px, 10.4vw, 48px); line-height: 1.14; }
+        .hero-sub { margin: 14px 0 22px; font-size: 16px; line-height: 1.5; }
+        .momo { right: 14px; bottom: 34px; width: min(210px, 52vw); }
+        .bubble { left: -62%; top: -10%; padding: 10px 16px 9px; border-radius: 18px; }
+        .bubble strong { font-size: 20px; }
+        .bubble .say { margin-top: 4px; font-size: 12px; }
+        .bubble .say .han { font-size: 14px; }
+      }
+    </style>
+  </head>
+
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C61.3 141.2 12 184.6 12 273c0 26.1 4.8 53.1 14.3 80.9 12.8 36.6 58.9 126.5 107 125 25.1-.6 42.8-17.8 75.5-17.8 31.7 0 48.1 17.8 76.4 17.8 48.6-.7 90.3-82.4 102.5-119.1-65.2-30.7-61.7-90-61.7-91.1zM255.2 87.7c30.6-36.3 27.8-69.4 26.9-81.7-27 1.6-58.2 18.4-76 39.1-19.6 22.2-31.1 49.6-28.6 79.7 29.2 2.2 55.9-12.8 77.7-37.1z"/></symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="logo" href="../"><img src="../images/momo-icon.webp" alt="" />Momo</a>
+      </div>
+    </header>
+
+    <main class="hero" aria-label="Momo for Android">
+      <canvas id="grove-back" aria-hidden="true"></canvas>
+      <div class="momo">
+        <p class="bubble"><strong>Coming soon!</strong><span class="say"><span class="han" lang="zh">快来了</span>ku<span class="tone">à</span>i l<span class="tone">á</span>i le</span></p>
+        <img src="../images/momo-thumbsup.webp" alt="Momo the panda giving a thumbs up" />
+      </div>
+      <canvas id="grove-front" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <div class="wrap">
+          <div class="inner">
+            <h1>Momo is coming to <em>Android</em></h1>
+            <p class="hero-sub">We’re starting on iPhone. The Android app is next, with the same three-minute lessons and the same patient panda.</p>
+            <a class="store" href="#" aria-label="Download Momo on the App Store"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="../grove.js?v=1"></script>
+  </body>
+</html>
