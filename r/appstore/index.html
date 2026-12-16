@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- learnmomo.com/r/appstore: short link for the Instagram bio. Forwards to the App Store; Android phones go to the "coming soon" page.
+         To change where it goes, edit the App Store address in all three places: the script, the noscript refresh and the button. -->
+    <script>
+      location.replace(/android/i.test(navigator.userAgent)
+        ? "/android/"
+        : "https://apps.apple.com/us/app/momo-learn-chinese-pinyin/id6845749120");
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=https://apps.apple.com/us/app/momo-learn-chinese-pinyin/id6845749120" /></noscript>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Momo: Learn Chinese &amp; Pinyin</title>
+    <meta name="description" content="Get Momo on the App Store." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#eef3e2" />
+    <link rel="icon" type="image/png" href="/images/momo-favicon.png" />
+    <style>
+      /* Only seen if the phone holds the redirect back, so the button is a way through. */
+      body { margin: 0; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 20px; background: #eef3e2; color: #2b4d1e; font: 500 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      p { margin: 0; }
+      img { display: block; width: 88px; height: 88px; border-radius: 20px; }
+      a { display: inline-flex; align-items: center; height: 52px; padding: 0 22px; border-radius: 12px; background: #101410; color: #fff; font-weight: 600; text-decoration: none; }
+      a:focus-visible { outline: 2px solid #3e6b2c; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <img src="/images/momo-icon.webp" alt="" />
+    <p>Taking you to the App Store…</p>
+    <a href="https://apps.apple.com/us/app/momo-learn-chinese-pinyin/id6845749120">Open the App Store</a>
+  </body>
+</html>
