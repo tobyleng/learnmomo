@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Momo for Android | Coming soon</title>
-    <meta name="description" content="Momo, the panda who teaches you to speak Chinese, is on iPhone first. The Android app is coming soon." />
+    <title>Momo for Android | Join the waitlist</title>
+    <meta name="description" content="Momo, the panda who teaches you to speak Chinese, is on iPhone first. The Android app is coming soon: join the waitlist and we’ll email you when it’s on Google Play." />
     <meta name="theme-color" content="#eef3e2" />
     <link rel="icon" type="image/png" href="../images/momo-favicon.png" />
     <link rel="apple-touch-icon" href="../images/momo-favicon.png" />
@@ -74,6 +74,29 @@
       .hero h1 em { font-style: normal; color: var(--ink); }
       .hero-sub { margin: 20px 0 32px; max-width: 28rem; font-size: 19px; line-height: 1.55; color: var(--text-2); }
 
+      /* the waitlist form */
+      .join { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 30rem; }
+      .join label { display: block; }
+      .join .lbl { display: block; margin: 0 0 5px 2px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+      .join input { width: 100%; height: 50px; padding: 0 14px; border: 1.5px solid #c9d3bb; border-radius: 12px; background: #fff; color: var(--text); font: 400 16px/1 var(--ui); transition: border-color .15s ease; }
+      .join input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(62, 107, 44, .16); }
+      .join input[aria-invalid="true"] { border-color: var(--coral-text); }
+      .join .full { grid-column: 1 / -1; }
+      .join[hidden], .done[hidden] { display: none; }
+      .join .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .join button { grid-column: 1 / -1; height: 52px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 600 17px/1 var(--ui); cursor: pointer; transition: background-color .15s ease; }
+      .join button:active { transform: scale(.98); transition: transform .15s var(--ease-out); }
+      .join button:disabled { opacity: .6; cursor: default; }
+      @media (hover: hover) and (pointer: fine) { .join button:hover:not(:disabled) { background: var(--ink-deep); } }
+      .note { grid-column: 1 / -1; margin-top: 2px; font-size: 13px; color: var(--text-2); }
+      .note a { text-decoration: underline; text-underline-offset: 2px; }
+      .msg { grid-column: 1 / -1; min-height: 0; font-size: 14px; font-weight: 600; color: var(--coral-text); }
+      .msg:empty { display: none; }
+      .done { max-width: 30rem; padding: 18px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 4px rgba(30, 50, 20, .06), 0 10px 24px rgba(30, 50, 20, .1); }
+      .done strong { display: block; font: 800 22px/1.2 var(--display); color: var(--ink-deep); }
+      .done p { margin-top: 6px; color: var(--text-2); }
+      .iphone { display: inline-block; margin-top: 18px; font-size: 14px; color: var(--text-2); }
+      .iphone a { color: var(--ink-deep); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
       @media (max-width: 900px) {
         .wrap { padding: 0 24px; }
         .hero { min-height: 620px; }
@@ -82,6 +105,8 @@
         .hero h1 { font-size: clamp(38px, 10.4vw, 48px); line-height: 1.14; }
         .hero-sub { margin: 14px 0 22px; font-size: 16px; line-height: 1.5; }
         .momo { right: 14px; bottom: 34px; width: min(210px, 52vw); }
+        .hero { min-height: 940px; }
+        .join { grid-template-columns: 1fr; gap: 8px; }
         .bubble { left: -62%; top: -10%; padding: 10px 16px 9px; border-radius: 18px; }
         .bubble strong { font-size: 20px; }
         .bubble .say { margin-top: 4px; font-size: 12px; }
@@ -112,13 +137,55 @@
         <div class="wrap">
           <div class="inner">
             <h1>Momo is coming to <em>Android</em></h1>
-            <p class="hero-sub">We’re starting on iPhone. The Android app is next, with the same three-minute lessons and the same patient panda.</p>
-            <a class="store" href="https://apps.apple.com/us/app/momo-learn-chinese-pinyin/id6845749120" aria-label="Download Momo on the App Store"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+            <p class="hero-sub">We’re starting on iPhone. The Android app is next, with the same three-minute lessons and the same patient panda. Leave your name and email and we’ll tell you the day it’s on Google Play.</p>
+            <form class="join" id="join" novalidate>
+              <label><span class="lbl">Your name</span><input name="name" autocomplete="given-name" maxlength="80" required /></label>
+              <label><span class="lbl">Email</span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required /></label>
+              <label class="trap" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+              <p class="msg" id="msg" role="alert"></p>
+              <button type="submit">Join the Android waitlist</button>
+              <p class="note">We’ll only email you about Momo for Android. <a href="../privacy/">Privacy</a></p>
+            </form>
+            <div class="done" id="done" hidden tabindex="-1">
+              <strong>You’re on the list! 谢谢!</strong>
+              <p>We’ll email you as soon as Momo is on Google Play.</p>
+            </div>
+            <p class="iphone">On iPhone? <a href="https://apps.apple.com/us/app/momo-learn-chinese-pinyin/id6845749120">Get Momo on the App Store</a></p>
           </div>
         </div>
       </div>
     </main>
 
     <script src="../grove.js?v=1"></script>
+    <script>
+      // Saves a name and email to Momo's Supabase (table android_waitlist). The publishable key is meant
+      // to be public: it can only add a row here, never read the list.
+      (function () {
+        var URL = 'https://jjjlwilxmobvrmgscaif.supabase.co/rest/v1/android_waitlist';
+        var KEY = 'sb_publishable_p9ypd8egXPqWAMtXJNVofg_3-BEoHKM';
+        var form = document.getElementById('join'), msg = document.getElementById('msg'), done = document.getElementById('done');
+        var btn = form.querySelector('button');
+        function finish() { form.hidden = true; done.hidden = false; done.focus(); }
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = form.elements["name"].value.trim(), email = form.elements["email"].value.trim();
+          form.elements["name"].removeAttribute('aria-invalid'); form.elements["email"].removeAttribute('aria-invalid'); msg.textContent = '';
+          if (form.elements["website"].value) return finish(); // filled in by a bot
+          if (!name) { form.elements["name"].setAttribute('aria-invalid', 'true'); msg.textContent = 'Please add your name.'; return form.elements["name"].focus(); }
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { form.elements["email"].setAttribute('aria-invalid', 'true'); msg.textContent = 'That email doesn’t look right.'; return form.elements["email"].focus(); }
+          btn.disabled = true; btn.textContent = 'Joining…';
+          fetch(URL, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ name: name.slice(0, 80), email: email }) })
+            .then(function (r) {
+              // 409: that email is already on the list, which is a success too
+              if (r.ok || r.status === 409) return finish();
+              throw new Error(r.status);
+            })
+            .catch(function () {
+              msg.textContent = 'Something went wrong. Please try again in a moment.';
+              btn.disabled = false; btn.textContent = 'Join the Android waitlist';
+            });
+        });
+      })();
+    </script>
   </body>
 </html>
